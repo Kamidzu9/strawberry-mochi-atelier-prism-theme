@@ -66,6 +66,7 @@ assert(fs.readFileSync(path.join(iconDir, "index.theme"), "utf8").includes("Name
 const catpack = json(path.join(catDir, "catpack.json"));
 assert(catpack.name === "Strawberry Mochi Atelier", "Unexpected CatPack name");
 assert(catpack.variants.length === 5, `Expected 5 date ranges, found ${catpack.variants.length}`);
+assert(new Set([catpack.default, ...catpack.variants.map((item) => item.path)]).size === 6, "Every season and Halloween must use a distinct asset");
 
 for (const relative of [catpack.default, ...catpack.variants.map((item) => item.path)]) {
   const target = path.join(catDir, relative);

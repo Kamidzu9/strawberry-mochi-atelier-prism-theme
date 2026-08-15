@@ -41,7 +41,9 @@ const samples = new Map([
   ["2026-08-15", "mochi_atelier_summer.png"],
   ["2026-09-01", "mochi_atelier_autumn.png"],
   ["2026-10-19", "mochi_atelier_autumn.png"],
-  ["2026-10-31", "mochi_atelier_autumn.png"],
+  ["2026-10-20", "mochi_atelier_halloween.png"],
+  ["2026-10-31", "mochi_atelier_halloween.png"],
+  ["2026-11-03", "mochi_atelier_halloween.png"],
   ["2026-11-04", "mochi_atelier_autumn.png"],
   ["2026-11-30", "mochi_atelier_autumn.png"],
   ["2026-12-01", "mochi_atelier_winter.png"]
@@ -58,5 +60,5 @@ for (const year of [2024, 2025, 2026]) {
   }
 }
 
-assert(manifest.variants[0].startTime.month === 10, "Halloween/autumn priority range must remain first");
+assert(manifest.variants[0].path === "mochi_atelier_halloween.png", "Halloween priority range must remain first");
 console.log("✓ all seasonal boundaries, overlaps, cross-year dates, and leap day");

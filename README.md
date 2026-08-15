@@ -13,7 +13,8 @@ states readable.
   progress bars, tabs, tooltips, menus, dialogs, and status colors;
 - 44 scalable launcher icons in a consistent strawberry, plum, mint, and gold
   visual language;
-- five transparent mascot assets: a neutral fallback plus four seasonal looks;
+- six transparent mascot assets: a neutral fallback, four seasons, and a
+  distinct Halloween look;
 - deterministic date-based switching through Prism Launcher’s native advanced
   CatPack format;
 - local validation, GitHub Actions validation, and macOS/Linux and Windows
@@ -26,18 +27,19 @@ states readable.
 | 1 Dec – 29 Feb | Winter | Velvet, frost, scarf, icy-mint lantern |
 | 1 Mar – 31 May | Spring | Blossoms, fresh leaves, mint lantern |
 | 1 Jun – 31 Aug | Summer | Straw hat, berries, aqua-mint lantern |
-| 1 Sep – 30 Nov | Autumn | Plum witch hat, maple leaves, warm lantern |
-| 20 Oct – 3 Nov | Halloween priority | The autumn asset is intentionally matched first |
+| 1 Sep – 30 Nov | Autumn | Harvest beret, berries, wheat, warm lantern |
+| 20 Oct – 3 Nov | Halloween priority | Distinct plum witch hat, moon charm, magical lantern |
 
 The neutral mascot remains a safe fallback. Prism evaluates variants from top
 to bottom, so the Halloween range is listed before the wider autumn range.
 Cross-year winter matching and leap day are supported.
 
 <p align="center">
-  <img src="catpacks/Strawberry-Mochi-Atelier/mochi_atelier_spring.png" alt="Spring mascot" width="23%">
-  <img src="catpacks/Strawberry-Mochi-Atelier/mochi_atelier_summer.png" alt="Summer mascot" width="23%">
-  <img src="catpacks/Strawberry-Mochi-Atelier/mochi_atelier_autumn.png" alt="Autumn mascot" width="23%">
-  <img src="catpacks/Strawberry-Mochi-Atelier/mochi_atelier_winter.png" alt="Winter mascot" width="23%">
+  <img src="catpacks/Strawberry-Mochi-Atelier/mochi_atelier_spring.png" alt="Spring mascot" width="18%">
+  <img src="catpacks/Strawberry-Mochi-Atelier/mochi_atelier_summer.png" alt="Summer mascot" width="18%">
+  <img src="catpacks/Strawberry-Mochi-Atelier/mochi_atelier_autumn.png" alt="Autumn mascot" width="18%">
+  <img src="catpacks/Strawberry-Mochi-Atelier/mochi_atelier_halloween.png" alt="Halloween mascot" width="18%">
+  <img src="catpacks/Strawberry-Mochi-Atelier/mochi_atelier_winter.png" alt="Winter mascot" width="18%">
 </p>
 
 ## Install
