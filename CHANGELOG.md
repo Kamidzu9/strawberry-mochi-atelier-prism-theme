@@ -8,6 +8,8 @@
 - Added a locked mascot identity guide and single-image CI invariant.
 - Introduced a subtler Minecraft-inspired block grid, tighter crafted corners,
   and pixel-step UI geometry without changing the mascot's inventory.
+- Repaired the compact-toolbar overflow control and normalized control,
+  subcontrol, checkbox, slider, and table-header borders and radii.
 
 ## 1.1.0 — 2026-08-15
 

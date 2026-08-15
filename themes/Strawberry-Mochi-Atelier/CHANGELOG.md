@@ -6,6 +6,8 @@
 - Tightened interactive corner radii into a more crafted, block-like geometry.
 - Removed unused preview assets and the old rollback-theme promise.
 - Reduced the generated icon set to 43 by removing a misspelled legacy alias.
+- Repaired the compact-toolbar overflow control and aligned buttons, input
+  subcontrols, checkboxes, sliders, and table headers to the geometry system.
 
 ## 1.0.0 — 2026-08-15
 

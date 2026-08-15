@@ -49,6 +49,7 @@ const opens = [...qss].filter((char) => char === "{").length;
 const closes = [...qss].filter((char) => char === "}").length;
 assert(opens === closes && opens > 0, `Unbalanced QSS braces: ${opens}/${closes}`);
 assert(!/(\/Users\/|[A-Z]:\\Users\\|file:\/\/)/i.test(qss), "QSS contains a machine-specific path");
+assert(qss.includes("QToolButton#qt_toolbar_ext_button"), "Toolbar overflow button must have a dedicated style");
 assert(contrast("#FFFFFF", "#BE4E80") >= 4.5, "Primary button contrast is below WCAG AA");
 assert(contrast("#5A3B4E", "#F7D8E6") >= 4.5, "Standard button contrast is below WCAG AA");
 assert(contrast("#FCEFF6", "#2E2029") >= 4.5, "Console contrast is below WCAG AA");

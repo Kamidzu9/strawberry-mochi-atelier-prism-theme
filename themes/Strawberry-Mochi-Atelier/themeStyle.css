@@ -5,6 +5,7 @@
  * canvas #FFF6FA | surface #FFFBFD | raised #FFF1F7 | ink #4A3040
  * strawberry #E96FA8 | deep strawberry #B74478 | lavender #9C7ACA
  * mint #63B792 | champagne #C99A3D | danger #C84F68
+ * geometry: 4px outer surfaces | 3px controls | 2px internal states
  */
 
 /* Foundation ------------------------------------------------------------- */
@@ -101,6 +102,13 @@ QSplitter::handle {
   height: 1px;
 }
 
+QToolBar::separator {
+  background-color: #E6BFD1;
+  width: 1px;
+  height: 1px;
+  margin: 7px 3px;
+}
+
 /* Buttons ---------------------------------------------------------------- */
 QPushButton,
 QToolButton {
@@ -111,7 +119,7 @@ QToolButton {
     stop: 1 #F7D8E6
   );
   border: 1px solid #DDA9C0;
-  border-radius: 4px;
+  border-radius: 3px;
   padding: 7px 12px;
   font-weight: 500;
 }
@@ -180,6 +188,40 @@ QToolBar#newsToolBar QToolButton {
   padding-right: 12px;
 }
 
+/* Qt gives its toolbar overflow control a narrow internal extent. The global
+ * QToolButton padding otherwise turns it into an empty clipped column. */
+QToolBar QToolButton#qt_toolbar_ext_button {
+  min-width: 18px;
+  max-width: 18px;
+  min-height: 31px;
+  max-height: 31px;
+  margin: 1px 0;
+  padding: 0;
+  background-color: #FFF1F7;
+  border: 0;
+  border-left: 1px solid #DDA9C0;
+  border-radius: 0;
+  qproperty-icon: url(themes/Strawberry-Mochi-Atelier/resources/toolbar-overflow.svg);
+  qproperty-iconSize: 10px 10px;
+}
+
+QToolBar QToolButton#qt_toolbar_ext_button:hover {
+  background-color: #FFE4EF;
+  border-left-color: #E96FA8;
+}
+
+QToolBar QToolButton#qt_toolbar_ext_button:pressed,
+QToolBar QToolButton#qt_toolbar_ext_button:checked {
+  background-color: #F3B8D2;
+  border-left-color: #C95789;
+}
+
+QToolBar QToolButton#qt_toolbar_ext_button:focus {
+  padding: 0;
+  border: 0;
+  border-left: 2px solid #8060AE;
+}
+
 /* Localized primary action. Qt exposes QAction text as a QToolButton property. */
 QToolBar#mainToolBar QToolButton[text="Instanz erstellen"],
 QToolBar#mainToolBar QToolButton[text="Add Instance"],
@@ -217,6 +259,13 @@ QToolBar#mainToolBar QToolButton:checked {
   border-color: #63B792;
 }
 
+/* The overflow control is checkable too, but must not inherit the cat toggle. */
+QToolBar#mainToolBar QToolButton#qt_toolbar_ext_button:checked {
+  color: #402936;
+  background-color: #F3B8D2;
+  border-left-color: #C95789;
+}
+
 WideBar#instanceToolBar QToolButton,
 QToolBar#instanceToolBar QToolButton {
   color: #5A3B4E;
@@ -241,6 +290,12 @@ QToolButton::menu-indicator {
   width: 10px;
   height: 7px;
   right: 5px;
+}
+
+QToolBar QToolButton#qt_toolbar_ext_button::menu-indicator {
+  image: none;
+  width: 0;
+  height: 0;
 }
 
 /* Inputs ----------------------------------------------------------------- */
@@ -314,6 +369,8 @@ QComboBox::drop-down {
   width: 27px;
   border: 0;
   border-left: 1px solid #E6C5D4;
+  border-top-right-radius: 2px;
+  border-bottom-right-radius: 2px;
 }
 
 QComboBox::down-arrow {
@@ -342,6 +399,7 @@ QTimeEdit::up-button {
   width: 24px;
   border: 0;
   border-left: 1px solid #E6C5D4;
+  border-top-right-radius: 2px;
 }
 
 QSpinBox::down-button,
@@ -353,6 +411,7 @@ QTimeEdit::down-button {
   width: 24px;
   border: 0;
   border-left: 1px solid #E6C5D4;
+  border-bottom-right-radius: 2px;
 }
 
 QSpinBox::up-arrow,
@@ -444,6 +503,7 @@ QHeaderView::section {
   color: #59384C;
   background-color: #F8E2EC;
   border: 0;
+  border-top: 1px solid #E7C4D5;
   border-right: 1px solid #E7C4D5;
   border-bottom: 1px solid #DDB3C7;
   padding: 7px 8px;
@@ -466,6 +526,7 @@ QTreeView::branch:open:has-children {
 QTableCornerButton::section {
   background-color: #F8E2EC;
   border: 0;
+  border-top: 1px solid #E7C4D5;
   border-right: 1px solid #E7C4D5;
   border-bottom: 1px solid #DDB3C7;
 }
@@ -721,12 +782,12 @@ QScrollBar::sub-page {
 QSlider::groove:horizontal {
   height: 6px;
   background-color: #EED4E0;
-  border-radius: 3px;
+  border-radius: 2px;
 }
 
 QSlider::sub-page:horizontal {
   background-color: #E96FA8;
-  border-radius: 3px;
+  border-radius: 2px;
 }
 
 QSlider::handle:horizontal {
