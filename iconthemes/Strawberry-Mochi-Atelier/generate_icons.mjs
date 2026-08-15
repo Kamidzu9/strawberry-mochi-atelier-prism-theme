@@ -94,7 +94,6 @@ const icons = {
   "copy": `<rect x="15" y="8" width="24" height="28" rx="5" fill="${c.lilac}"/><rect x="8" y="15" width="24" height="25" rx="5" fill="${c.cream}"/>${heart(20,27,.55,c.pink)}`,
   "coremods": `${gear(c.lavender,"dot")}${star(24,24,1.2,c.gold)}`,
   "custom-commands": `<rect x="6" y="9" width="36" height="30" rx="7" fill="${c.lilac}"/><path d="M13 19 L18 24 L13 29 M22 30 H33"/>${heart(35,14,.4,c.pink)}`,
-  "customcommadns": `<rect x="6" y="9" width="36" height="30" rx="7" fill="${c.lilac}"/><path d="M13 19 L18 24 L13 29 M22 30 H33"/>${heart(35,14,.4,c.pink)}`,
   "discord": `<path d="M11 13 C19 8 29 8 37 13 C41 21 42 30 37 38 L30 34 L27 39 H21 L18 34 L11 38 C6 30 7 21 11 13 Z" fill="${c.lilac}"/><circle cx="18" cy="24" r="3" fill="${c.cream}"/><circle cx="30" cy="24" r="3" fill="${c.cream}"/><path d="M17 31 Q24 35 31 31"/>`,
   "externaltools": `<path d="M30 8 A10 10 0 0 0 19 20 L7 32 A5 5 0 0 0 14 39 L26 27 A10 10 0 0 0 39 16 L32 20 L27 15 Z" fill="${c.lilac}"/>${star(37,36,.9,c.gold)}`,
   "help": `<circle cx="24" cy="24" r="17" fill="${c.blush}"/>${question()}${heart(37,37,.4,c.lavender)}`,

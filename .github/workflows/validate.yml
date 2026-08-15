@@ -16,7 +16,7 @@ jobs:
         with:
           node-version: 22
           package-manager-cache: false
-      - name: Validate manifests, assets, and seasons
+      - name: Validate manifests, assets, and mascot invariants
         run: npm test
       - name: Validate SVG XML
         run: |
@@ -27,3 +27,57 @@ jobs:
         run: |
           npm run package
           unzip -t dist/Strawberry-Mochi-Atelier-Prism-Theme.zip
+
+  windows-installer:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Test v1 to v2 migration
+        shell: pwsh
+        run: |
+          $prismRoot = Join-Path $env:RUNNER_TEMP "prism-migration-test"
+          $env:PRISM_ROOT = $prismRoot
+          $oldTheme = Join-Path $prismRoot "themes\Strawberry-Mochi"
+          $oldIcons = Join-Path $prismRoot "iconthemes\Strawberry-Mochi"
+          $oldCat = Join-Path $prismRoot "catpacks\Strawberry-Mochi"
+          $catDir = Join-Path $prismRoot "catpacks\Strawberry-Mochi-Atelier"
+          $themeResources = Join-Path $prismRoot "themes\Strawberry-Mochi-Atelier\resources"
+          $iconScalable = Join-Path $prismRoot "iconthemes\Strawberry-Mochi-Atelier\scalable"
+
+          $seedDirectories = @(
+            $oldTheme,
+            $oldIcons,
+            $oldCat,
+            (Join-Path $catDir "drafts"),
+            $themeResources,
+            $iconScalable
+          )
+          New-Item -ItemType Directory -Force -Path $seedDirectories | Out-Null
+          Set-Content -Path (Join-Path $oldTheme "legacy.txt") -Value "legacy"
+          Set-Content -Path (Join-Path $oldIcons "legacy.txt") -Value "legacy"
+          Set-Content -Path (Join-Path $oldCat "legacy.txt") -Value "legacy"
+          Copy-Item "catpacks/Strawberry-Mochi-Atelier/mochi_atelier.png" (Join-Path $catDir "mochi_atelier_winter.png")
+          Copy-Item "catpacks/Strawberry-Mochi-Atelier/mochi_atelier.png" (Join-Path $catDir "drafts/rejected.png")
+          Copy-Item "themes/Strawberry-Mochi-Atelier/resources/atelier-block-grid.svg" (Join-Path $themeResources "atelier-stardust.svg")
+          Copy-Item "iconthemes/Strawberry-Mochi-Atelier/scalable/custom-commands.svg" (Join-Path $iconScalable "customcommadns.svg")
+
+          & ./scripts/install.ps1
+
+          foreach ($legacyPath in @(
+            $oldTheme,
+            $oldIcons,
+            $oldCat,
+            (Join-Path $catDir "drafts"),
+            (Join-Path $catDir "mochi_atelier_winter.png"),
+            (Join-Path $themeResources "atelier-stardust.svg"),
+            (Join-Path $iconScalable "customcommadns.svg")
+          )) {
+            if (Test-Path -LiteralPath $legacyPath) { throw "Legacy path still active: $legacyPath" }
+          }
+
+          $catPngs = @(Get-ChildItem $catDir -File -Filter "*.png")
+          $icons = @(Get-ChildItem $iconScalable -File -Filter "*.svg")
+          $backups = @(Get-ChildItem (Join-Path $prismRoot "backups") -Directory)
+          if ($catPngs.Count -ne 1) { throw "Expected 1 CatPack PNG, found $($catPngs.Count)" }
+          if ($icons.Count -ne 43) { throw "Expected 43 icons, found $($icons.Count)" }
+          if ($backups.Count -ne 1) { throw "Expected 1 backup, found $($backups.Count)" }

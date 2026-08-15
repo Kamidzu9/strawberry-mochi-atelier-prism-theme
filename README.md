@@ -3,44 +3,33 @@
 ![Prism Launcher with the Strawberry Mochi Atelier theme](screenshots/main-window.jpg)
 
 A handcrafted strawberry-pink Prism Launcher theme with a matching icon set and
-an automatic seasonal mochi-cat mascot. It is designed for a soft, premium
-atelier look while keeping controls, focus states, logs, dialogs, and disabled
-states readable.
+one canonical mochi-cat mascot. It combines a soft atelier finish with restrained
+Minecraft-inspired block geometry while keeping controls, focus states, logs,
+dialogs, and disabled states readable.
 
 ## What is included
 
 - a complete Qt/Fusion theme with custom radios, checkboxes, branches, arrows,
   progress bars, tabs, tooltips, menus, dialogs, and status colors;
-- 44 scalable launcher icons in a consistent strawberry, plum, mint, and gold
+- 43 scalable launcher icons in a consistent strawberry, plum, mint, and gold
   visual language;
-- six transparent mascot assets: a neutral fallback, four seasons, and a
-  distinct Halloween look;
-- deterministic date-based switching through Prism Launcher’s native advanced
-  CatPack format;
+- one canonical transparent mascot asset with stable anatomy, clothing,
+  inventory, pose, and silhouette;
+- Minecraft-inspired block-grid surfaces, tighter crafted corners, pixel-step
+  accents, and the mascot's existing voxel lantern;
 - local validation, GitHub Actions validation, and macOS/Linux and Windows
   installer helpers.
 
-## Seasonal mascot schedule
-
-| Period | Asset | Details |
-| --- | --- | --- |
-| 1 Dec – 29 Feb | Winter | Velvet, frost, scarf, icy-mint lantern |
-| 1 Mar – 31 May | Spring | Blossoms, fresh leaves, mint lantern |
-| 1 Jun – 31 Aug | Summer | Straw hat, berries, aqua-mint lantern |
-| 1 Sep – 30 Nov | Autumn | Harvest beret, berries, wheat, warm lantern |
-| 20 Oct – 3 Nov | Halloween priority | Distinct plum witch hat, moon charm, magical lantern |
-
-The neutral mascot remains a safe fallback. Prism evaluates variants from top
-to bottom, so the Halloween range is listed before the wider autumn range.
-Cross-year winter matching and leap day are supported.
+## Canonical mascot
 
 <p align="center">
-  <img src="catpacks/Strawberry-Mochi-Atelier/mochi_atelier_spring.png" alt="Spring mascot" width="18%">
-  <img src="catpacks/Strawberry-Mochi-Atelier/mochi_atelier_summer.png" alt="Summer mascot" width="18%">
-  <img src="catpacks/Strawberry-Mochi-Atelier/mochi_atelier_autumn.png" alt="Autumn mascot" width="18%">
-  <img src="catpacks/Strawberry-Mochi-Atelier/mochi_atelier_halloween.png" alt="Halloween mascot" width="18%">
-  <img src="catpacks/Strawberry-Mochi-Atelier/mochi_atelier_winter.png" alt="Winter mascot" width="18%">
+  <img src="catpacks/Strawberry-Mochi-Atelier/mochi_atelier.png" alt="Canonical Strawberry Mochi Atelier mascot" width="46%">
 </p>
+
+The CatPack intentionally has no date variants. Every launch uses this exact
+asset; new clothing, inventory, seasonal props, and silhouette drift are treated
+as regressions. See [MASCOT_GUIDE.md](MASCOT_GUIDE.md) for the locked identity
+and Minecraft-integration rules.
 
 ## Install
 
@@ -55,7 +44,8 @@ Download the ZIP from the latest release and extract its `themes`,
 | Flatpak | `~/.var/app/org.prismlauncher.PrismLauncher/data/PrismLauncher` |
 
 Or clone the repository and run `./scripts/install.sh` on macOS/Linux. On
-Windows, run `./scripts/install.ps1` in PowerShell.
+Windows, run `./scripts/install.ps1` in PowerShell. The v2 installers archive
+only known v1 legacy assets before copying the clean package.
 
 Then refresh or restart Prism Launcher and select all three items in
 **Settings → Appearance**:
@@ -75,20 +65,20 @@ npm run package
 ```
 
 The validator checks the JSON manifests, all referenced paths, QSS brace
-balance and portability, icon inventory, PNG alpha capability, every seasonal
-boundary, leap day, and overlap priority. CI additionally parses every SVG with
-`xmllint` and tests the generated ZIP.
+balance and portability, icon inventory, the single-mascot invariant, and PNG
+alpha capability. CI additionally parses every SVG with `xmllint` and tests the
+generated ZIP.
 
 ## Compatibility
 
 Built and visually verified with Prism Launcher 11.0.3 on macOS. The asset and
 manifest formats are platform-independent and use Prism Launcher’s documented
-theme, icon-theme, and advanced CatPack mechanisms.
+theme, icon-theme, and CatPack mechanisms.
 
 ## License and credits
 
 - Code, QSS, SVG controls, and icon generator: MIT.
-- Original generated mascot artwork and previews: CC0-1.0.
+- Original generated mascot artwork and screenshots: CC0-1.0.
 - Mascot artwork generated with OpenAI ImageGen and curated for Mykhailo
   Solovei.
 

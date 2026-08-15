@@ -1,5 +1,14 @@
 # Strawberry Mochi Atelier Changelog
 
+## 2.0.0 — 2026-08-15
+
+- Replaced the stardust motif with a restrained Minecraft-inspired block grid.
+- Tightened interactive corner radii into a more crafted, block-like geometry.
+- Removed unused preview assets and the old rollback-theme promise.
+- Reduced the generated icon set to 43 by removing a misspelled legacy alias.
+- Repaired the compact-toolbar overflow control and aligned buttons, input
+  subcontrols, checkboxes, sliders, and table headers to the geometry system.
+
 ## 1.0.0 — 2026-08-15
 
 - Established a semantic strawberry, plum, lavender, mint and champagne palette.

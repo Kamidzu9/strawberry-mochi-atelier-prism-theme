@@ -49,6 +49,7 @@ const opens = [...qss].filter((char) => char === "{").length;
 const closes = [...qss].filter((char) => char === "}").length;
 assert(opens === closes && opens > 0, `Unbalanced QSS braces: ${opens}/${closes}`);
 assert(!/(\/Users\/|[A-Z]:\\Users\\|file:\/\/)/i.test(qss), "QSS contains a machine-specific path");
+assert(qss.includes("QToolButton#qt_toolbar_ext_button"), "Toolbar overflow button must have a dedicated style");
 assert(contrast("#FFFFFF", "#BE4E80") >= 4.5, "Primary button contrast is below WCAG AA");
 assert(contrast("#5A3B4E", "#F7D8E6") >= 4.5, "Standard button contrast is below WCAG AA");
 assert(contrast("#FCEFF6", "#2E2029") >= 4.5, "Console contrast is below WCAG AA");
@@ -60,22 +61,24 @@ for (const match of qss.matchAll(/url\(([^)]+)\)/g)) {
 }
 
 const icons = fs.readdirSync(path.join(iconDir, "scalable")).filter((name) => name.endsWith(".svg"));
-assert(icons.length === 44, `Expected 44 scalable icons, found ${icons.length}`);
+assert(icons.length === 43, `Expected 43 scalable icons, found ${icons.length}`);
+assert(!icons.includes("customcommadns.svg"), "Legacy misspelled icon must not ship");
 assert(fs.readFileSync(path.join(iconDir, "index.theme"), "utf8").includes("Name=Strawberry Mochi Atelier"), "Invalid icon index");
 
 const catpack = json(path.join(catDir, "catpack.json"));
 assert(catpack.name === "Strawberry Mochi Atelier", "Unexpected CatPack name");
-assert(catpack.variants.length === 5, `Expected 5 date ranges, found ${catpack.variants.length}`);
-assert(new Set([catpack.default, ...catpack.variants.map((item) => item.path)]).size === 6, "Every season and Halloween must use a distinct asset");
+assert(catpack.variants.length === 0, "Canonical CatPack must not contain seasonal variants");
 
-for (const relative of [catpack.default, ...catpack.variants.map((item) => item.path)]) {
+for (const relative of [catpack.default]) {
   const target = path.join(catDir, relative);
   assert(fs.existsSync(target), `Missing CatPack asset: ${relative}`);
   assert(alphaCapablePng(target), `CatPack asset has no alpha-capable PNG channel: ${relative}`);
 }
 
 assert(!fs.existsSync(path.join(catDir, "drafts")), "Draft assets must not ship");
+const catPngs = fs.readdirSync(catDir).filter((name) => name.endsWith(".png"));
+assert(catPngs.length === 1 && catPngs[0] === catpack.default, `Expected only ${catpack.default}, found ${catPngs.join(", ")}`);
 console.log(`✓ theme JSON and ${opens} QSS blocks`);
 console.log("✓ primary, standard, and console contrast meet WCAG AA");
 console.log(`✓ ${icons.length} scalable icons`);
-console.log("✓ CatPack paths and alpha-capable PNG assets");
+console.log("✓ one canonical alpha-capable CatPack mascot and no variants");
