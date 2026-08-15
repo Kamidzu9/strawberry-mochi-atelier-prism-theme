@@ -1,0 +1,9 @@
+CC0 1.0 Universal
+
+To the extent possible under law, Mykhailo Solovei has waived all copyright and
+related or neighboring rights to the files identified as CC0-1.0.
+
+Canonical legal code:
+https://creativecommons.org/publicdomain/zero/1.0/legalcode
+
+SPDX-License-Identifier: CC0-1.0

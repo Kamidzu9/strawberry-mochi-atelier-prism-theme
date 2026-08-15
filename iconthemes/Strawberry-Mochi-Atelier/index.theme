@@ -1,0 +1,11 @@
+[Icon Theme]
+Name=Strawberry Mochi Atelier
+Comment=Crafted strawberry, lavender, mint and champagne-gold icons for Prism Launcher
+Inherits=Twemoji,multimc
+Directories=scalable
+
+[scalable]
+Size=48
+Type=Scalable
+MinSize=16
+MaxSize=256

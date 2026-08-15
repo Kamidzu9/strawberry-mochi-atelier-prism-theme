@@ -1,0 +1,28 @@
+name: Validate theme
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate manifests, assets, and seasons
+        run: npm test
+      - name: Validate SVG XML
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libxml2-utils
+          find themes iconthemes -name '*.svg' -print0 | xargs -0 -n1 xmllint --noout
+      - name: Build and test release archive
+        run: |
+          npm run package
+          unzip -t dist/Strawberry-Mochi-Atelier-Prism-Theme.zip

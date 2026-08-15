@@ -1,0 +1,31 @@
+{
+  "name": "Strawberry Mochi Atelier",
+  "default": "mochi_atelier.png",
+  "variants": [
+    {
+      "startTime": { "day": 20, "month": 10 },
+      "endTime": { "day": 3, "month": 11 },
+      "path": "mochi_atelier_autumn.png"
+    },
+    {
+      "startTime": { "day": 1, "month": 12 },
+      "endTime": { "day": 29, "month": 2 },
+      "path": "mochi_atelier_winter.png"
+    },
+    {
+      "startTime": { "day": 1, "month": 3 },
+      "endTime": { "day": 31, "month": 5 },
+      "path": "mochi_atelier_spring.png"
+    },
+    {
+      "startTime": { "day": 1, "month": 6 },
+      "endTime": { "day": 31, "month": 8 },
+      "path": "mochi_atelier_summer.png"
+    },
+    {
+      "startTime": { "day": 1, "month": 9 },
+      "endTime": { "day": 30, "month": 11 },
+      "path": "mochi_atelier_autumn.png"
+    }
+  ]
+}

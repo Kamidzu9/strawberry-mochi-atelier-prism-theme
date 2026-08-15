@@ -1,0 +1,8 @@
+Strawberry Mochi Atelier uses two licenses:
+
+1. Source code, QSS, SVG controls, generated icon sources, and documentation are
+   licensed under the MIT License. See LICENSES/MIT.txt.
+2. Original mascot artwork and preview images are dedicated to the public domain
+   under CC0 1.0 Universal. See LICENSES/CC0-1.0.txt.
+
+SPDX `.license` sidecars and `.reuse/dep5` provide the per-file declarations.

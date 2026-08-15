@@ -1,0 +1,36 @@
+{
+  "name": "Strawberry Mochi Atelier",
+  "widgets": "Fusion",
+  "qssFilePath": "themeStyle.css",
+  "colors": {
+    "Window": "#FFF6FA",
+    "WindowText": "#4A3040",
+    "Base": "#FFFBFD",
+    "AlternateBase": "#FBEAF2",
+    "ToolTipBase": "#FFF1F7",
+    "ToolTipText": "#4A3040",
+    "Text": "#4A3040",
+    "Button": "#F7D8E6",
+    "ButtonText": "#4A3040",
+    "BrightText": "#A83C6D",
+    "Link": "#7453A6",
+    "Highlight": "#F2B5D1",
+    "HighlightedText": "#4A3040",
+    "fadeAmount": 0.18,
+    "fadeColor": "#E9B8CF"
+  },
+  "logColors": {
+    "Message": "#4A3040",
+    "MessageHighlight": "#FFFBFD",
+    "Launcher": "#7453A6",
+    "LauncherHighlight": "#F0E9FA",
+    "Debug": "#3E7180",
+    "DebugHighlight": "#E6F4F3",
+    "Warning": "#7B5712",
+    "WarningHighlight": "#FFF0C7",
+    "Error": "#A83C57",
+    "ErrorHighlight": "#FFE3E9",
+    "Fatal": "#FFFFFF",
+    "FatalHighlight": "#8E2948"
+  }
+}

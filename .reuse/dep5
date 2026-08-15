@@ -1,0 +1,17 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+
+Files: README.md INSTALL.md CHANGELOG.md CONTRIBUTING.md SECURITY.md
+ scripts/* .github/workflows/* package.json
+ themes/Strawberry-Mochi-Atelier/README.md
+ iconthemes/Strawberry-Mochi-Atelier/README.md
+ catpacks/Strawberry-Mochi-Atelier/README.md
+Copyright: 2026 Mykhailo Solovei
+License: MIT
+
+Files: themes/Strawberry-Mochi-Atelier/resources/*.svg
+Copyright: 2026 Mykhailo Solovei
+License: MIT
+
+Files: screenshots/*
+Copyright: 2026 Mykhailo Solovei
+License: CC0-1.0
