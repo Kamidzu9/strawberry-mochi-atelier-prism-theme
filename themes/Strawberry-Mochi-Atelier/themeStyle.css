@@ -1,6 +1,6 @@
 /*
  * Strawberry Mochi Atelier for Prism Launcher 11.x
- * Warm porcelain surfaces, strawberry actions, plum ink and crafted details.
+ * Warm porcelain surfaces, strawberry actions and restrained block-crafting details.
  * Palette roles:
  * canvas #FFF6FA | surface #FFFBFD | raised #FFF1F7 | ink #4A3040
  * strawberry #E96FA8 | deep strawberry #B74478 | lavender #9C7ACA
@@ -62,7 +62,7 @@ QLabel[secondary="true"] {
 QToolBar#mainToolBar {
   background-color: rgba(255, 251, 253, 245);
   border: 0;
-  border-bottom: 1px solid #E8C5D5;
+  border-bottom: 2px solid #DDB3C7;
   spacing: 6px;
   padding: 6px 9px;
 }
@@ -111,7 +111,7 @@ QToolButton {
     stop: 1 #F7D8E6
   );
   border: 1px solid #DDA9C0;
-  border-radius: 10px;
+  border-radius: 4px;
   padding: 7px 12px;
   font-weight: 500;
 }
@@ -257,7 +257,7 @@ QComboBox {
   color: #4A3040;
   background-color: #FFFBFD;
   border: 1px solid #DDB3C7;
-  border-radius: 9px;
+  border-radius: 3px;
   padding: 6px 9px;
   selection-color: #3F2937;
   selection-background-color: #F2B5D1;
@@ -326,7 +326,7 @@ QComboBox QAbstractItemView {
   color: #4A3040;
   background-color: #FFFBFD;
   border: 1px solid #DDB3C7;
-  border-radius: 9px;
+  border-radius: 3px;
   selection-color: #4A3040;
   selection-background-color: #F7CBDD;
   padding: 5px;
@@ -385,7 +385,7 @@ QTableWidget {
   background-color: #FFFBFD;
   alternate-background-color: #FBEAF2;
   border: 1px solid #E7C4D5;
-  border-radius: 11px;
+  border-radius: 4px;
   outline: 0;
   selection-color: #4A3040;
   selection-background-color: #F2B5D1;
@@ -394,7 +394,7 @@ QTableWidget {
 InstanceView#instanceView {
   color: #4A3040;
   background-color: #FFF8FB;
-  background-image: url(themes/Strawberry-Mochi-Atelier/resources/atelier-stardust.svg);
+  background-image: url(themes/Strawberry-Mochi-Atelier/resources/atelier-block-grid.svg);
   background-repeat: repeat-xy;
   border: 0;
   border-radius: 0;
@@ -409,7 +409,7 @@ QTreeWidget::item,
 QTableView::item,
 QTableWidget::item {
   border: 1px solid transparent;
-  border-radius: 8px;
+  border-radius: 2px;
   padding: 5px;
 }
 
@@ -447,6 +447,7 @@ QHeaderView::section {
   border-right: 1px solid #E7C4D5;
   border-bottom: 1px solid #DDB3C7;
   padding: 7px 8px;
+  font-family: "Menlo", "SFMono-Regular", monospace;
   font-weight: 600;
 }
 
@@ -473,7 +474,7 @@ QTableCornerButton::section {
 QTabWidget::pane {
   background-color: #FFFBFD;
   border: 1px solid #E2B9CC;
-  border-radius: 11px;
+  border-radius: 4px;
   top: -1px;
 }
 
@@ -482,8 +483,8 @@ QTabBar::tab {
   background-color: #FBEAF2;
   border: 1px solid #E2B9CC;
   border-bottom: 0;
-  border-top-left-radius: 9px;
-  border-top-right-radius: 9px;
+  border-top-left-radius: 3px;
+  border-top-right-radius: 3px;
   padding: 8px 14px;
   margin-right: 3px;
   font-weight: 500;
@@ -511,7 +512,7 @@ QGroupBox {
   color: #5C384E;
   background-color: rgba(255, 251, 253, 225);
   border: 1px solid #E5BFD1;
-  border-radius: 12px;
+  border-radius: 4px;
   margin-top: 15px;
   padding: 12px 9px 9px 9px;
   font-weight: 600;
@@ -524,6 +525,7 @@ QGroupBox::title {
   padding: 0 6px;
   color: #A33E70;
   background-color: #FFFBFD;
+  font-family: "Menlo", "SFMono-Regular", monospace;
 }
 
 QGroupBox::indicator {
@@ -545,7 +547,7 @@ QMenuBar {
 
 QMenuBar::item {
   background: transparent;
-  border-radius: 7px;
+  border-radius: 2px;
   padding: 5px 9px;
   margin: 2px 1px;
 }
@@ -560,12 +562,12 @@ QMenu {
   color: #4A3040;
   background-color: #FFFBFD;
   border: 1px solid #DDB3C7;
-  border-radius: 10px;
+  border-radius: 4px;
   padding: 5px;
 }
 
 QMenu::item {
-  border-radius: 7px;
+  border-radius: 2px;
   padding: 7px 30px 7px 28px;
   margin: 1px 0;
 }
@@ -604,7 +606,7 @@ QToolTip {
   color: #4A3040;
   background-color: #FFF1F7;
   border: 1px solid #D97CA8;
-  border-radius: 8px;
+  border-radius: 3px;
   padding: 7px 9px;
 }
 
@@ -612,7 +614,7 @@ QProgressBar {
   color: #59384C;
   background-color: #FBEAF2;
   border: 1px solid #DDB3C7;
-  border-radius: 9px;
+  border-radius: 3px;
   text-align: center;
   min-height: 17px;
   font-weight: 600;
@@ -625,7 +627,7 @@ QProgressBar::chunk {
     stop: .62 #9C7ACA,
     stop: 1 #63B792
   );
-  border-radius: 8px;
+  border-radius: 2px;
 }
 
 /* Checks and choices ----------------------------------------------------- */
@@ -692,7 +694,7 @@ QScrollBar::handle:vertical,
 QScrollBar::handle:horizontal {
   background-color: #DFA8C2;
   border: 1px solid #CF8FAE;
-  border-radius: 5px;
+  border-radius: 2px;
   min-height: 28px;
   min-width: 28px;
 }
@@ -733,7 +735,7 @@ QSlider::handle:horizontal {
   margin: -6px 0;
   background-color: #FFFBFD;
   border: 2px solid #B74478;
-  border-radius: 9px;
+  border-radius: 3px;
 }
 
 QSlider::handle:horizontal:hover {
@@ -763,7 +765,7 @@ QToolBox::tab {
   color: #5A3B4E;
   background-color: #F8E2EC;
   border: 1px solid #E2B9CC;
-  border-radius: 8px;
+  border-radius: 3px;
   padding: 7px;
 }
 
@@ -781,7 +783,7 @@ LaunchController QPlainTextEdit {
   color: #FCEFF6;
   background-color: #2E2029;
   border: 1px solid #6E4A60;
-  border-radius: 10px;
+  border-radius: 4px;
   selection-color: #FFFFFF;
   selection-background-color: #8D4B73;
   font-family: "Menlo", "SFMono-Regular", monospace;

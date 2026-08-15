@@ -16,7 +16,7 @@ jobs:
         with:
           node-version: 22
           package-manager-cache: false
-      - name: Validate manifests, assets, and seasons
+      - name: Validate manifests, assets, and mascot invariants
         run: npm test
       - name: Validate SVG XML
         run: |

@@ -1,6 +1,6 @@
 Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
 
-Files: README.md INSTALL.md CHANGELOG.md CONTRIBUTING.md SECURITY.md
+Files: README.md INSTALL.md CHANGELOG.md CONTRIBUTING.md SECURITY.md MASCOT_GUIDE.md
  scripts/* .github/workflows/* package.json
  themes/Strawberry-Mochi-Atelier/README.md
  iconthemes/Strawberry-Mochi-Atelier/README.md
