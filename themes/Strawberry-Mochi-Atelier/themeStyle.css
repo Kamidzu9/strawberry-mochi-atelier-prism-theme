@@ -193,15 +193,15 @@ QToolBar#newsToolBar QToolButton {
 QToolBar QToolButton#qt_toolbar_ext_button {
   min-width: 13px;
   max-width: 13px;
-  min-height: 27px;
-  max-height: 27px;
-  margin: 3px 3px 3px 0;
+  min-height: 13px;
+  max-height: 13px;
+  margin: 19px 3px 0 0;
   padding: 0;
   background-color: #FFF1F7;
   border: 1px solid #DDA9C0;
   border-radius: 3px;
   qproperty-icon: url(themes/Strawberry-Mochi-Atelier/resources/toolbar-overflow.svg);
-  qproperty-iconSize: 8px 8px;
+  qproperty-iconSize: 7px 7px;
 }
 
 QToolBar QToolButton#qt_toolbar_ext_button:hover {
