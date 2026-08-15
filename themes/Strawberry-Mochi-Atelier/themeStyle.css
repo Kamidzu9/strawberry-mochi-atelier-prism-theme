@@ -191,35 +191,33 @@ QToolBar#newsToolBar QToolButton {
 /* Qt gives its toolbar overflow control a narrow internal extent. The global
  * QToolButton padding otherwise turns it into an empty clipped column. */
 QToolBar QToolButton#qt_toolbar_ext_button {
-  min-width: 18px;
-  max-width: 18px;
-  min-height: 31px;
-  max-height: 31px;
-  margin: 1px 0;
+  min-width: 13px;
+  max-width: 13px;
+  min-height: 27px;
+  max-height: 27px;
+  margin: 3px 3px 3px 0;
   padding: 0;
   background-color: #FFF1F7;
-  border: 0;
-  border-left: 1px solid #DDA9C0;
-  border-radius: 0;
+  border: 1px solid #DDA9C0;
+  border-radius: 3px;
   qproperty-icon: url(themes/Strawberry-Mochi-Atelier/resources/toolbar-overflow.svg);
-  qproperty-iconSize: 10px 10px;
+  qproperty-iconSize: 8px 8px;
 }
 
 QToolBar QToolButton#qt_toolbar_ext_button:hover {
   background-color: #FFE4EF;
-  border-left-color: #E96FA8;
+  border-color: #E96FA8;
 }
 
 QToolBar QToolButton#qt_toolbar_ext_button:pressed,
 QToolBar QToolButton#qt_toolbar_ext_button:checked {
   background-color: #F3B8D2;
-  border-left-color: #C95789;
+  border-color: #C95789;
 }
 
 QToolBar QToolButton#qt_toolbar_ext_button:focus {
   padding: 0;
-  border: 0;
-  border-left: 2px solid #8060AE;
+  border: 2px solid #8060AE;
 }
 
 /* Localized primary action. Qt exposes QAction text as a QToolButton property. */
@@ -263,7 +261,7 @@ QToolBar#mainToolBar QToolButton:checked {
 QToolBar#mainToolBar QToolButton#qt_toolbar_ext_button:checked {
   color: #402936;
   background-color: #F3B8D2;
-  border-left-color: #C95789;
+  border-color: #C95789;
 }
 
 WideBar#instanceToolBar QToolButton,
